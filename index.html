@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLink - URL Shortener</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-link"></i>
+                    <span>QuickLink</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#stats" class="nav-link">Statistics</a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Shorten Your URLs
+                    <span class="gradient-text">Instantly</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Transform long, complicated URLs into short, shareable links with our powerful URL shortener.
+                    Track clicks, analyze performance, and share with confidence.
+                </p>
+                
+                <!-- URL Shortener Form -->
+                <div class="url-shortener">
+                    <div class="input-container">
+                        <input type="url" id="originalUrl" placeholder="Enter your long URL here..." required>
+                        <button type="button" id="shortenBtn" class="shorten-btn">
+                            <i class="fas fa-magic"></i>
+                            Shorten URL
+                        </button>
+                    </div>
+                    
+                    <!-- Result Container -->
+                    <div class="result-container" id="resultContainer" style="display: none;">
+                        <div class="result-box">
+                            <div class="result-header">
+                                <i class="fas fa-check-circle"></i>
+                                <span>URL Shortened Successfully!</span>
+                            </div>
+                            <div class="url-result">
+                                <div class="original-url">
+                                    <label>Original URL:</label>
+                                    <span id="originalUrlDisplay"></span>
+                                </div>
+                                <div class="shortened-url">
+                                    <label>Shortened URL:</label>
+                                    <div class="short-url-container">
+                                        <input type="text" id="shortenedUrl" readonly>
+                                        <button type="button" id="copyBtn" class="copy-btn">
+                                            <i class="fas fa-copy"></i>
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="url-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                    <span>Clicks: <span id="clickCount">0</span></span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Created: <span id="createdDate"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent URLs -->
+                <div class="recent-urls" id="recentUrls" style="display: none;">
+                    <h3>Your Recent URLs</h3>
+                    <div class="recent-list" id="recentList">
+                        <!-- Recent URLs will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose QuickLink?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate shortened URLs instantly with our optimized algorithm. No waiting, no delays.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Click Analytics</h3>
+                    <p>Track and analyze click statistics to understand your audience better.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Your links are safe with us. We use advanced security measures to protect your data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access and manage your shortened URLs from any device, anywhere, anytime.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Custom URLs</h3>
+                    <p>Create memorable, branded short links that reflect your identity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>No Expiration</h3>
+                    <p>Your shortened URLs work forever. No worries about broken links.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Paste Your URL</h3>
+                        <p>Copy and paste your long URL into the input field above.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Click Shorten</h3>
+                        <p>Hit the "Shorten URL" button and let our algorithm work its magic.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Copy & Share</h3>
+                        <p>Your shortened URL is ready! Copy it and share it anywhere you want.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="stats">
+        <div class="container">
+            <h2 class="section-title">Our Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <div class="stat-label">URLs Shortened</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="1000000">0</div>
+                    <div class="stat-label">Clicks Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="25000">0</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="99">0</div>
+                    <div class="stat-label">Uptime %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-link"></i>
+                        <span>QuickLink</span>
+                    </div>
+                    <p>The fastest and most reliable URL shortener on the web.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>URL copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
